@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AScience · Scientific Workbench</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="logo.svg" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img alt="" src="logo.svg" />AScience</div>
+      <nav aria-label="Analysis mode"></nav>
+      <div id="online">Connecting</div>
+      <button
+        id="help"
+        title="Workbench guide"
+        aria-label="Workbench guide"
+        data-icon="help"
+      ></button>
+    </header>
+    <div id="layout">
+      <aside>
+        <div class="panelhead">
+          <span data-icon="settings"></span>Parameters
+          <button
+            id="reset"
+            title="Reset parameters"
+            aria-label="Reset parameters"
+            data-icon="reset"
+          ></button>
+        </div>
+        <form id="parameters"></form>
+      </aside>
+      <main>
+        <div class="bar">
+          <h1></h1>
+          <button id="import" data-icon="folder">Import file</button>
+          <input type="file" id="upload" hidden />
+          <button id="export" data-icon="download" disabled>Export</button>
+          <button class="primary" id="run" form="parameters" data-icon="play">Run analysis</button>
+        </div>
+        <section id="metrics" aria-label="Measurements"></section>
+        <section id="workspace" aria-label="Analysis results"></section>
+      </main>
+    </div>
+    <footer>
+      <span id="status" role="status" aria-live="polite"></span><span id="filename"></span
+      ><span id="clock"></span>
+    </footer>
+    <dialog>
+      <div class="panelhead">
+        Workbench guide<button
+          data-icon="close"
+          aria-label="Close"
+          onclick="this.closest('dialog').close()"
+        ></button>
+      </div>
+      <article>
+        <p>
+          Change parameters and choose <b>Run analysis</b>. Import a file to analyze it immediately.
+          Each mode retains its own settings until you reload. Reset restores the example.
+        </p>
+        <h3>Signals &amp; DSP</h3>
+        <p>
+          Import WAV, FLAC, OGG or a headerless CSV with one sample per row. Audio supplies its own
+          rate. For CSV, set the rate in Hz. Use 32 to 2 million samples. The generator initially
+          shows the first 100 ms.
+        </p>
+        <h3>Optimization</h3>
+        <p>
+          Use x or x and y, explicit multiplication (*), +, −, /, ^, pi, e, sin, cos, tan, sqrt,
+          abs, log and exp. Angles use radians. Both axes share the bounds. Try
+          <code>sin(x)*cos(y)</code>. For polynomial fitting, import up to 10,000 numeric x,y rows
+          without headers.
+        </p>
+        <h3>Image processing</h3>
+        <p>
+          Import PNG, JPEG, BMP or WebP up to 12 megapixels. The mask selects pixels brighter than
+          the threshold. Invert for dark objects. Hover to sample preview colors. Click a shape in
+          the list to highlight its bounding box. The spectrum shows log magnitude with zero
+          frequency at the center.
+        </p>
+        <h3>Inspect and export</h3>
+        <p>
+          Scroll over a plot to zoom and drag to pan. Use Fit to see the full extent. Double-click
+          to restore the initial view. Select a legend to toggle a trace. Export saves the last
+          result as JSON, including display traces or image previews. Uploads are limited to 16 MiB.
+        </p>
+        <a href="/docs" target="_blank" rel="noopener">API reference ↗</a>
+      </article>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

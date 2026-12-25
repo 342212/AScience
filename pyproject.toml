@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ascience"
+version = "0.1.0"
+description = "Interactive scientific workbench for signals, optimization and images"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=2.0,<3", "scipy>=1.14,<2", "soundfile>=0.13,<1",
+  "Pillow>=11,<14", "opencv-python-headless>=4.10,<5",
+  "fastapi>=0.116,<1", "uvicorn>=0.34,<1", "python-multipart>=0.0.20",
+]
+
+[project.optional-dependencies]
+browser = ["playwright>=1.50,<2"]
+test = ["pytest>=8,<10", "httpx>=0.28,<1", "ruff>=0.10"]
+
+[tool.setuptools.package-data]
+ascience = ["web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
